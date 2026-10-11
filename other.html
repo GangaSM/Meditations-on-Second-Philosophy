@@ -6,7 +6,7 @@ title: Other
 description: other page
 ---
 
-<div class="wrap wrap--wide">
+<div class="wrap wrap--wider">
 
   {%- if site.data.other.intro %}
   <div class="page-lede">
@@ -15,27 +15,9 @@ description: other page
   {%- endif %}
 
   <section class="section">
-    <h2>Work</h2>
+    <h2>Activities</h2>
     <ul class="records">
-      {%- for w in site.data.other.work %}
-      <li>
-        <p class="records__when">{{ w.date }}</p>
-        <div>
-          <p class="records__what">{{ w.role }}</p>
-          {%- if w.where %}<p class="records__where">{{ w.where }}</p>{% endif %}
-          {%- if w.note %}<p class="records__note">{{ w.note }}</p>{% endif %}
-        </div>
-      </li>
-      {%- else %}
-      <li><p class="records__empty">Add work to <code>_data/other.yml</code>.</p></li>
-      {%- endfor %}
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>Achievements</h2>
-    <ul class="records">
-      {%- for a in site.data.other.achievements %}
+      {%- for a in site.data.other.activities %}
       <li>
         <p class="records__when">{{ a.date }}</p>
         <div>
@@ -45,7 +27,7 @@ description: other page
         </div>
       </li>
       {%- else %}
-      <li><p class="records__empty">Add achievements to <code>_data/other.yml</code>.</p></li>
+      <li><p class="records__empty">Add activities to <code>_data/other.yml</code>.</p></li>
       {%- endfor %}
     </ul>
   </section>

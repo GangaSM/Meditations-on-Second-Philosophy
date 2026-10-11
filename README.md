@@ -18,9 +18,9 @@ from its nav label. Identity, the contact addresses and link row on the
 about page, and the MoSP blurb and summary are all in `_config.yml`. Each
 contact has an obfuscated `address` for display and a real `mailto`, so the
 address shown is not the one in the link. Teaching goes in
-`_data/teaching.yml`, and non-academic work and achievements in
+`_data/teaching.yml`, and non-academic activities in
 `_data/other.yml` — each section shows a placeholder pointing at its file while
-that file is empty. Paper PDFs go in `assets/papers/`.
+that file is empty.
 
 The whole design is one plain stylesheet, `assets/css/main.css` — there is no
 Sass build step. The Leviathan plum carries the masthead on every page and the
