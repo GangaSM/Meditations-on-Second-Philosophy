@@ -13,14 +13,22 @@ Needs Pillow and a TTF of Inter Display SemiBold (Pillow can't read the
 """
 
 import math
+import re
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-PLUM = (55, 31, 72)
-GOLD = (206, 176, 78)
-CLEAR = GOLD + (0,)  # transparent, but gold-tinted so scaled edges don't darken
-SS = 4  # draw at 4x and scale down, for clean edges
+
+def css_colour(name):
+    """A colour token from the site's stylesheet, so the images always match it."""
+    css = open("assets/css/main.css").read()
+    hexcode = re.search(rf"--{name}:\s*#([0-9a-fA-F]{{6}})", css).group(1)
+    return tuple(int(hexcode[i:i + 2], 16) for i in (0, 2, 4))
+
+
+PLUM = css_colour("plum")
+GOLD = css_colour("gold")
+SS = 4  # draw at 4x and average down (BOX: exact colours, no overshoot at edges)
 
 # The icons' ringed M, in units of the ring's radius. The ring is as heavy as
 # the M's stems, so it holds up at favicon size.
@@ -50,7 +58,7 @@ def icon(px):
     n = 1024 * SS
     im = Image.new("RGB", (n, n), PLUM)
     ringed_m(ImageDraw.Draw(im), n / 2, n / 2, n * 0.40)
-    return im.resize((px, px), Image.Resampling.LANCZOS)
+    return im.resize((px, px), Image.Resampling.BOX)
 
 
 def mark(font_path, width):
@@ -64,16 +72,21 @@ def mark(font_path, width):
     left = m_ink[0]
     right = advances[0] + advances[1] + sp_ink[2]
     pad = cap * 0.08
-    im = Image.new("RGBA", (round(right - left + 2 * pad), round(cap + 2 * pad)), CLEAR)
+    # Drawn as a mask and applied to flat gold, so every pixel is exactly --gold
+    # and only the transparency varies along the edges.
+    im = Image.new("L", (round(right - left + 2 * pad), round(cap + 2 * pad)), 0)
     d = ImageDraw.Draw(im)
     x, base = pad - left, pad + cap
-    d.text((x, base), "M", font=font, fill=GOLD, anchor="ls")
+    d.text((x, base), "M", font=font, fill=255, anchor="ls")
     x += advances[0]
     r, cx, cy = x_height / 2 * 1.04, x + advances[1] / 2, base - x_height / 2
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=GOLD)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
     x += advances[1]
-    d.text((x, base), "SP", font=font, fill=GOLD, anchor="ls")
-    return im.resize((width, round(im.height * width / im.width)), Image.Resampling.LANCZOS)
+    d.text((x, base), "SP", font=font, fill=255, anchor="ls")
+    mask = im.resize((width, round(im.height * width / im.width)), Image.Resampling.BOX)
+    out = Image.new("RGBA", mask.size, GOLD + (255,))
+    out.putalpha(mask)
+    return out
 
 
 def preview(font_path, size=(1200, 630)):

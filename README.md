@@ -151,7 +151,8 @@ The MoSP mark (`assets/images/mosp-mark.png`), the link-preview image
 (`assets/images/og-image.png`) and the icons (`favicon.png`,
 `assets/images/icon-180.png`, `icon-512.png`) are drawn by `_tools/seal.py`:
 a gold ring around the **M** for the icons, and "MoSP" in Inter with the o
-drawn as a solid gold disc for the mark. It needs Pillow and a TTF of Inter Display SemiBold, from the
+drawn as a solid gold disc for the mark. The script takes `--gold` and
+`--plum` from `assets/css/main.css`, so rerun it if either token changes. It needs Pillow and a TTF of Inter Display SemiBold, from the
 [Inter release](https://github.com/rsms/inter/releases) zip
 (`extras/ttf/InterDisplay-SemiBold.ttf`):
 
