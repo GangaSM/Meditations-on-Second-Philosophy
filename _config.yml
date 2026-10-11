@@ -48,14 +48,14 @@ portrait: /assets/images/portrait.jpg
 mosp:
   title: Meditations on Second Philosophy
   # One line, sits in the plum panel under the wordmark.
-  blurb: Sharing ideas in physics, philosophy, and theology.
+  blurb: Sharing ideas in physics, philosophy, and theology
   # A longer introduction, sits above the list of articles.
   summary: >-
     This blog is an exploratory exercise, though in practice mostly an archive,
     of interesting thoughts and ideas. By training, I am a theoretical physicist,
-    and I carry that style of thinking into all aspects of inquiry. This blog is
-    named after Descartes’ *Meditations on First Philosophy*, and its colour
-    scheme is inspired by the Leviathan raid in *Destiny 2*.
+    and that style of thinking is carried into philosophical inquiry. The
+    name is inspired by Descartes’ *Meditations on First Philosophy*, and the colour
+    scheme by *Destiny's* Leviathan raid.
 
 # ------------------------------------------------------------------ build --
 
