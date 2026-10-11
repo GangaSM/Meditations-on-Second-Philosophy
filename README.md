@@ -147,9 +147,17 @@ Put slide decks in `assets/slides/`.
 `assets/images/portrait.jpg` is a square 1000px crop, pointed at by `portrait:` in
 `_config.yml`; remove that key and the about page falls back to a placeholder.
 
-`favicon.png`, `assets/images/icon-180.png` and `icon-512.png` are all the MoSP
-**M**, cropped from `assets/images/mosp-mark.png`. Regenerate them from the
-wordmark if it ever changes.
+The MoSP mark (`assets/images/mosp-mark.png`), the link-preview image
+(`assets/images/og-image.png`) and the icons (`favicon.png`,
+`assets/images/icon-180.png`, `icon-512.png`) are drawn by `_tools/seal.py`:
+a gold ring around the **M** for the icons, and "MoSP" in Inter with the o
+drawn as a solid gold disc for the mark. It needs Pillow and a TTF of Inter Display SemiBold, from the
+[Inter release](https://github.com/rsms/inter/releases) zip
+(`extras/ttf/InterDisplay-SemiBold.ttf`):
+
+```sh
+python3 _tools/seal.py path/to/InterDisplay-SemiBold.ttf
+```
 
 ## Running it locally
 
