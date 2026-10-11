@@ -9,3 +9,6 @@
 - id: mosp
   title: mosp
   url: /mosp/
+- id: other
+  title: other
+  url: /other/

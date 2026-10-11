@@ -1,0 +1,21 @@
+# Non-academic work and achievements, shown on /other/. Each list is newest
+# first, and each section shows a placeholder while its list is empty.
+# `intro` is an optional paragraph above both sections.
+#
+# intro: >-
+#   Outside research, I ...
+#
+# work:
+#   - role: Volunteer Tutor
+#     where: Some Organisation
+#     date: 2024 &mdash; present
+#     note: One line on what the work involved.
+#
+# achievements:
+#   - title: Some Award
+#     where: Awarding body
+#     date: 2025
+
+intro:
+work: []
+achievements: []

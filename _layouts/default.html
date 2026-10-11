@@ -4,9 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    {%- comment -%} A top-level page takes its tab title from its nav label, e.g. "research". {%- endcomment -%}
+    {%- assign nav_item = site.data.nav | where: "url", page.url | first -%}
     {%- capture page_title -%}
-      {%- if page.seo_title -%}{{ page.seo_title }}
-      {%- elsif page.title and page.nav_id != 'home' -%}{{ page.title }} &middot; {{ site.title }}
+      {%- if nav_item -%}{{ nav_item.title }} &middot; {{ site.title }}
+      {%- elsif page.title -%}{{ page.title }} &middot; {{ site.title }}
       {%- else -%}{{ site.title }} &middot; {{ site.tagline }}
       {%- endif -%}
     {%- endcapture -%}

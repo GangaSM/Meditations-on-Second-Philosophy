@@ -1,0 +1,53 @@
+---
+layout: default
+nav_id: other
+permalink: /other/
+title: Other
+description: other page
+---
+
+<div class="wrap wrap--wide">
+
+  {%- if site.data.other.intro %}
+  <div class="page-lede">
+    {{ site.data.other.intro | markdownify }}
+  </div>
+  {%- endif %}
+
+  <section class="section">
+    <h2>Work</h2>
+    <ul class="records">
+      {%- for w in site.data.other.work %}
+      <li>
+        <p class="records__when">{{ w.date }}</p>
+        <div>
+          <p class="records__what">{{ w.role }}</p>
+          {%- if w.where %}<p class="records__where">{{ w.where }}</p>{% endif %}
+          {%- if w.note %}<p class="records__note">{{ w.note }}</p>{% endif %}
+        </div>
+      </li>
+      {%- else %}
+      <li><p class="records__empty">Add work to <code>_data/other.yml</code>.</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Achievements</h2>
+    <ul class="records">
+      {%- for a in site.data.other.achievements %}
+      <li>
+        <p class="records__when">{{ a.date }}</p>
+        <div>
+          <p class="records__what">{{ a.title }}</p>
+          {%- if a.where %}<p class="records__where">{{ a.where }}</p>{% endif %}
+          {%- if a.note %}<p class="records__note">{{ a.note }}</p>{% endif %}
+        </div>
+      </li>
+      {%- else %}
+      <li><p class="records__empty">Add achievements to <code>_data/other.yml</code>.</p></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+</div>

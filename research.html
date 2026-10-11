@@ -10,9 +10,9 @@ description: research page
 
   <div class="page-lede">
     <p>
-      My research concerns the theoretical foundations, limitations, and
-      extensions of modern methods for Hamiltonian simulation via quantum
-      computation. Prior to this, I was interested in aspects of quantum gravity.
+      My research explores the theoretical foundations, limitations, and
+      extensions of modern methods of digital quantum simulation. Prior to this,
+      I was interested in aspects of quantum gravity.
     </p>
   </div>
 
@@ -26,6 +26,18 @@ description: research page
       </p>
     </div>
     <ol class="pub-list">
+      <li>
+        <h3 class="pub__title">
+          <a href="https://arxiv.org/abs/2610.03989">Certification failure in variational-principle observables</a>
+        </h3>
+        <p class="pub__authors"><span class="self">G. S. Manchanda</span></p>
+        <p class="pub__meta">
+          arXiv:2610.03989 [quant-ph]
+          <span class="sep" aria-hidden="true">/</span> 2026
+          <span class="sep" aria-hidden="true">/</span> <a href="{{ '/assets/papers/certification-failure-in-variational-principle-observables.pdf' | relative_url }}">pdf</a>
+          <span class="sep" aria-hidden="true">/</span> <span class="tag tag--open">preprint</span>
+        </p>
+      </li>
       <li>
         <h3 class="pub__title">
           <a href="https://arxiv.org/abs/2604.16990">A note on complete gauge-fixing and the constraint algebra</a>
@@ -49,27 +61,6 @@ description: research page
         </p>
       </li>
     </ol>
-  </section>
-
-  <section class="section">
-    <h2>Presentations</h2>
-    <ul class="records">
-      {%- for talk in site.data.presentations %}
-      <li>
-        <p class="records__when">{{ talk.date }}</p>
-        <div>
-          <p class="records__what">
-            {%- if talk.url %}<a href="{{ talk.url | relative_url }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif -%}
-          </p>
-          <p class="records__where">
-            {{ talk.event }}{% if talk.where %} &middot; {{ talk.where }}{% endif %}{% if talk.kind %} <span class="status">({{ talk.kind }})</span>{% endif %}
-          </p>
-        </div>
-      </li>
-      {%- else %}
-      <li><p class="records__empty">Add talks and posters to <code>_data/presentations.yml</code>.</p></li>
-      {%- endfor %}
-    </ul>
   </section>
 
   <section class="section">
@@ -115,6 +106,7 @@ description: research page
         <div>
           <p class="records__what">{{ t.role }}{% if t.course %} &mdash; {{ t.course }}{% endif %}</p>
           {%- if t.where %}<p class="records__where">{{ t.where }}</p>{% endif %}
+          {%- if t.modules %}<p class="records__note">{{ t.modules | join: ", " }}.</p>{% endif %}
         </div>
       </li>
       {%- else %}
