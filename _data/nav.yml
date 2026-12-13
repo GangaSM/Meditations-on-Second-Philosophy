@@ -9,8 +9,3 @@
 - id: mosp
   title: mosp
   url: /mosp/
-# The other page is switched off for now: restore this entry and remove
-# `published: false` from other.html to bring it back.
-# - id: other
-#   title: other
-#   url: /other/

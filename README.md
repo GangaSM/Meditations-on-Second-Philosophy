@@ -9,7 +9,6 @@ Personal site of Ganga Singh Manchanda, built with Jekyll and served by GitHub P
 | About me | `index.html`    | `/`          |
 | Research | `research.html` | `/research/` |
 | MoSP     | `mosp.html`     | `/mosp/`     |
-| Other    | `other.html`    | `/other/`    |
 | Articles | `_posts/`       | `/mosp/<title>/` |
 
 Navigation lives in `_data/nav.yml`; the current page is marked with Dirac
@@ -18,9 +17,8 @@ from its nav label. Identity, the contact addresses and link row on the
 about page, and the MoSP blurb and summary are all in `_config.yml`. Each
 contact has an obfuscated `address` for display and a real `mailto`, so the
 address shown is not the one in the link. Teaching goes in
-`_data/teaching.yml`, talks and posters in `_data/presentations.yml`, and non-academic activities in
-`_data/other.yml` — each section shows a placeholder pointing at its file while
-that file is empty.
+`_data/teaching.yml` and talks and posters in `_data/presentations.yml` — each
+section shows a placeholder pointing at its file while that file is empty.
 
 The whole design is one plain stylesheet, `assets/css/main.css` — there is no
 Sass build step. The Leviathan plum carries the masthead on every page and the
