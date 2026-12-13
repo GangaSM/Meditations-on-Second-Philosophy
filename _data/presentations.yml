@@ -1,0 +1,18 @@
+# Talks and posters, newest first. `title` is optional: without one, the event
+# itself is the heading. `url` may be a local path (slides) or an external link.
+
+- event: Royal Society of Chemistry Theoretical Chemistry Group Meeting
+  date: Jan 2027
+  kind: poster
+
+- title: "When energy isn't enough: certification failure in variational principle observables"
+  event: Tew Group Meeting
+  where: University of Oxford
+  date: Aug 2026
+  kind: talk
+
+- title: "The Physic(al) Process: a tale of trial and error in a quantum world"
+  event: Sikhs in Academia 2026
+  date: May 2026
+  kind: talk
+  url: /assets/slides/the-physical-process.pdf
