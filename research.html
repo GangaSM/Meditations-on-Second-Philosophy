@@ -25,47 +25,30 @@ description: research page
         <a href="https://arxiv.org/a/manchanda_g_1">arxiv</a>
       </p>
     </div>
+    {%- comment -%}
+      Every paper has the same three lines: title, authors, reference. The
+      title is never a link; the reference is, once there is somewhere to go.
+    {%- endcomment %}
     <ol class="pub-list">
       <li>
         <h3 class="pub__title">Multireference quantum computation</h3>
         <p class="pub__authors"><span class="self">G. S. Manchanda</span>, L. W. Anderson, and D. P. Tew</p>
-        <p class="pub__meta">
-          <span class="tag tag--open">in preparation</span>
-        </p>
+        <p class="pub__ref">In preparation</p>
       </li>
       <li>
-        <h3 class="pub__title">
-          <a href="https://arxiv.org/abs/2610.03989">Certification failure in variational-principle observables</a>
-        </h3>
+        <h3 class="pub__title">Certification failure in variational-principle observables</h3>
         <p class="pub__authors"><span class="self">G. S. Manchanda</span></p>
-        <p class="pub__meta">
-          arXiv:2610.03989 [quant-ph]
-          <span class="sep" aria-hidden="true">/</span> 2026
-          <span class="sep" aria-hidden="true">/</span> <span class="tag tag--open">preprint</span>
-        </p>
+        <p class="pub__ref"><a href="https://arxiv.org/abs/2610.03989">arXiv:2610.03989 [quant-ph]</a> (2026)</p>
       </li>
       <li>
-        <h3 class="pub__title">
-          <a href="https://arxiv.org/abs/2604.16990">A note on complete gauge-fixing and the constraint algebra</a>
-        </h3>
+        <h3 class="pub__title">A note on complete gauge-fixing and the constraint algebra</h3>
         <p class="pub__authors"><span class="self">G. S. Manchanda</span></p>
-        <p class="pub__meta">
-          arXiv:2604.16990 [gr-qc]
-          <span class="sep" aria-hidden="true">/</span> 2026
-          <span class="sep" aria-hidden="true">/</span> <span class="tag tag--open">preprint</span>
-        </p>
+        <p class="pub__ref"><a href="https://arxiv.org/abs/2604.16990">arXiv:2604.16990 [gr-qc]</a> (2026)</p>
       </li>
       <li>
-        <h3 class="pub__title">
-          <a href="https://doi.org/10.1016/j.physletb.2025.139434">Quantum wormholes at spatial infinity</a>
-        </h3>
+        <h3 class="pub__title">Quantum wormholes at spatial infinity</h3>
         <p class="pub__authors">J. Magueijo and <span class="self">G. S. Manchanda</span></p>
-        <p class="pub__meta">
-          <em>Physics Letters B</em> <strong>864</strong>, 139434
-          <span class="sep" aria-hidden="true">/</span> <a href="https://arxiv.org/abs/2501.08272">arXiv:2501.08272</a>
-          <span class="sep" aria-hidden="true">/</span> 2025
-          <span class="sep" aria-hidden="true">/</span> <span class="tag">published</span>
-        </p>
+        <p class="pub__ref"><a href="https://doi.org/10.1016/j.physletb.2025.139434"><em>Physics Letters B</em> <strong>864</strong>, 139434</a> (2025)</p>
       </li>
     </ol>
   </section>
@@ -123,7 +106,7 @@ description: research page
   </section>
 
   <section class="section">
-    <h2>Talks and posters</h2>
+    <h2>Talks and Posters</h2>
     <ul class="records">
       {%- for talk in site.data.presentations %}
       {%- assign heading = talk.title | default: talk.event %}

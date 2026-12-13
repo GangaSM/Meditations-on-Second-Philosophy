@@ -369,46 +369,20 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 .pub-list { list-style: none; margin: 0; padding: 0; }
 
-.pub-list > li { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
-.pub-list > li:first-child { border-top: 1px solid var(--rule); }
+/* Three plain lines per paper: title, authors, reference. */
+.pub-list > li { margin-bottom: 1.5rem; }
+.pub-list > li:last-child { margin-bottom: 0; }
 
-.pub__title { font-size: 1.0625rem; margin: 0 0 .3rem; line-height: 1.35; }
+.pub__title { font-size: 1.0625rem; margin: 0 0 .15rem; line-height: 1.35; }
 
-.pub__authors {
-  margin: 0 0 .35rem;
+.pub__authors,
+.pub__ref {
+  margin: 0;
   font-size: .9375rem;
   color: var(--muted);
-  padding-left: .8rem;
-  border-left: 2px solid var(--gold);
+  font-variant-numeric: lining-nums;
 }
 .pub__authors .self { color: var(--ink); font-weight: 600; }
-
-.pub__meta {
-  margin: 0;
-  font-size: .875rem;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .3rem .6rem;
-}
-.pub__meta .sep { color: var(--rule); }
-
-.tag {
-  display: inline-block;
-  font-size: .75rem;
-  font-variant-numeric: lining-nums;
-  color: var(--plum);
-  background: var(--plum-wash);
-  border: 1px solid color-mix(in srgb, var(--plum) 16%, transparent);
-  border-radius: 3px;
-  padding: .08rem .45rem;
-}
-.tag--open {
-  color: var(--gold-ink);
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-}
 
 /* ------------------------------------------------------------- records -- */
 
