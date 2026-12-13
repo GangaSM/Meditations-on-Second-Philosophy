@@ -1,18 +1,18 @@
 """Draw the MoSP mark, the link-preview image and the site icons.
 
-The icons are a gold ring with the M inside. The mark on the MoSP page is
-MoSP in Inter with the o drawn as a solid gold disc, on a transparent ground
+The icons are a gold ring with the mark's M inside. The mark on the MoSP page is
+MoSP in Familjen Grotesk with the o drawn as a solid gold disc, on a transparent ground
 so it sits on the panel's plum whatever colour profile the browser applies.
 Link previews get their own wide image, since sites crop shared images to
 about 1.91:1.
 
-Needs Pillow and a TTF of Inter Display SemiBold (Pillow can't read the
-.woff2 files the site serves). Run from the repository root:
+Needs Pillow and the variable TTF of Familjen Grotesk (Pillow can't read the
+.woff2 files the site serves); the script sets it to SemiBold itself. Run from
+the repository root:
 
-    python3 _tools/seal.py path/to/InterDisplay-SemiBold.ttf
+    python3 _tools/seal.py path/to/FamiljenGrotesk[wght].ttf
 """
 
-import math
 import re
 import sys
 
@@ -30,41 +30,49 @@ PLUM = css_colour("plum")
 GOLD = css_colour("gold")
 SS = 4  # draw at 4x and average down (BOX: exact colours, no overshoot at edges)
 
-# The icons' ringed M, in units of the ring's radius. The ring is as heavy as
-# the M's stems, so it holds up at favicon size.
+# The icons' ringed M, in units of the ring's radius: the ring's stroke and the
+# M's cap height.
 RING_WEIGHT, M_CAP = 0.16, 0.82
 
-
-def draw_m(d, cx, cy, cap, weight=0.2):
-    """An M of cap height `cap` centred on (cx, cy): two stems and two
-    diagonals meeting at the baseline."""
-    w, half = weight * cap, cap * 1.02 / 2
-    x0, t, b = cx - half, cy - cap / 2, cy + cap / 2
-    slope = (b - t) / (cx - (x0 + w / 2))
-    h = w / math.sin(math.atan(slope))  # horizontal thickness of a diagonal
-    left_stem = [(x0, t), (x0 + w, t), (x0 + w, b), (x0, b)]
-    left_diag = [(x0, t), (x0 + h, t), (cx + h / 2, b), (cx - h / 2, b)]
-    for poly in (left_stem, left_diag):
-        d.polygon(poly, fill=GOLD)
-        d.polygon([(2 * cx - x, y) for x, y in poly], fill=GOLD)
+WEIGHT = 600       # the mark's weight on the font's wght axis
+ICON_WEIGHT = 700  # the icons' M is bolder, to hold up at favicon size
 
 
-def ringed_m(d, cx, cy, r):
+def load_font(font_path, size, weight=WEIGHT):
+    font = ImageFont.truetype(font_path, round(size))
+    try:
+        font.set_variation_by_axes([weight])
+    except OSError:
+        pass  # a static TTF: it is whatever weight the file is
+    return font
+
+
+def ringed_m(im, font_path, cx, cy, r):
+    """A gold ring with the font's own M centred inside it, so the icons carry
+    the same letter as the mark."""
+    d = ImageDraw.Draw(im)
     d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=GOLD, width=round(r * RING_WEIGHT))
-    draw_m(d, cx, cy, r * M_CAP)
+    # Size the font so the M's cap height is M_CAP of the radius, then centre
+    # its ink (not its advance box) on the ring.
+    probe = load_font(font_path, 1000, ICON_WEIGHT)
+    cap = -probe.getbbox("M", anchor="ls")[1]
+    font = load_font(font_path, 1000 * r * M_CAP / cap, ICON_WEIGHT)
+    l, t, rt, b = font.getbbox("M", anchor="ls")
+    d.text((cx - (l + rt) / 2, cy - (t + b) / 2), "M", font=font, fill=GOLD, anchor="ls")
 
 
-def icon(px):
+def icon(font_path, px):
     n = 1024 * SS
     im = Image.new("RGB", (n, n), PLUM)
-    ringed_m(ImageDraw.Draw(im), n / 2, n / 2, n * 0.40)
+    ringed_m(im, font_path, n / 2, n / 2, n * 0.40)
     return im.resize((px, px), Image.Resampling.BOX)
 
 
 def mark(font_path, width):
-    """MoSP in Inter, with the o drawn as a solid gold disc at x-height. Each
-    letter keeps Inter's own advance, so the spacing is the font's."""
-    font = ImageFont.truetype(font_path, 1000 * SS)
+    """MoSP in Familjen Grotesk SemiBold, with the o drawn as a solid gold disc
+    at x-height. Each letter keeps the font's own advance, so the spacing is
+    the font's."""
+    font = load_font(font_path, 1000 * SS)
     cap = -font.getbbox("H", anchor="ls")[1]
     x_height = -font.getbbox("x", anchor="ls")[1]
     advances = [font.getlength(t) for t in ("M", "o", "SP")]
@@ -100,6 +108,6 @@ if __name__ == "__main__":
     font_path = sys.argv[1]
     mark(font_path, 1200).save("assets/images/mosp-mark.png", optimize=True)
     preview(font_path).save("assets/images/og-image.png", optimize=True)
-    icon(512).save("assets/images/icon-512.png", optimize=True)
-    icon(180).save("assets/images/icon-180.png", optimize=True)
-    icon(96).save("favicon.png", optimize=True)
+    icon(font_path, 512).save("assets/images/icon-512.png", optimize=True)
+    icon(font_path, 180).save("assets/images/icon-180.png", optimize=True)
+    icon(font_path, 96).save("favicon.png", optimize=True)
