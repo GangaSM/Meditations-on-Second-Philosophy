@@ -1,0 +1,27 @@
+{%- comment -%}
+  One dated list: positions, teaching, talks, education, awards. The fields
+  are described at the top of _data/research.yml.
+
+  Usage: {% include records.html items=site.data.research.positions %}
+{%- endcomment -%}
+<ul class="records">
+  {%- for r in include.items %}
+  <li{% if r.prior %} class="is-prior"{% endif %}>
+    {%- if r.date %}
+    <p class="records__when">{{ r.date }}</p>
+    {%- endif %}
+    <div>
+      <p class="records__what">
+        {%- if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif -%}
+        {%- if r.status %} <span class="status">({{ r.status }})</span>{% endif -%}
+      </p>
+      {%- if r.place or r.kind %}
+      <p class="records__where">{{ r.place }}{% if r.kind %} <span class="status">({{ r.kind }})</span>{% endif %}</p>
+      {%- endif %}
+      {%- for note in r.notes %}
+      <p class="records__note">{{ note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- endfor %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

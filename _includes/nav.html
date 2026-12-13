@@ -1,8 +1,10 @@
+{%- comment -%} An article's `section` (set in _config.yml) says which menu item it belongs under. {%- endcomment -%}
+{%- assign here = page.section | default: page.url -%}
 <header class="site-nav">
   <nav class="wrap wrap--wider" aria-label="Primary">
     <ul>
       {%- for item in site.data.nav -%}
-      <li{% if page.nav_id == item.id %} class="is-current" aria-current="page"{% endif %}>
+      <li{% if item.url == here %} class="is-current" aria-current="page"{% endif %}>
         <a href="{{ item.url | relative_url }}"><span class="ket" aria-hidden="true">|</span>{{ item.title }}<span class="ket" aria-hidden="true">&#10217;</span></a>
       </li>
       {%- endfor -%}

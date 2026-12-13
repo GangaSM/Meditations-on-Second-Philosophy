@@ -1,0 +1,15 @@
+# The blog's own identity, shown on /mosp/. The articles themselves are the
+# files in _posts/.
+
+title: Meditations on Second Philosophy
+
+# One line, in the plum panel under the wordmark.
+blurb: Sharing ideas in physics, philosophy, and theology
+
+# The introduction above the list of articles. Markdown.
+summary: >-
+  This blog is an exploratory exercise, though in practice mostly an archive,
+  of interesting thoughts and ideas. By training, I am a theoretical physicist,
+  and that style of thinking is carried into philosophical inquiry. The
+  name is inspired by Descartes’ *Meditations on First Philosophy*, and the colour
+  scheme by *Destiny's* Leviathan raid.

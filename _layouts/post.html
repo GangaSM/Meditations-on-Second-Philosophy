@@ -5,7 +5,7 @@ layout: default
 <article class="wrap wrap--article post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-head">
     <p class="post-head__kicker">
-      <a href="{{ '/mosp/' | relative_url }}">&larr; {{ site.mosp.title }}</a>
+      <a href="{{ '/mosp/' | relative_url }}">&larr; {{ site.data.mosp.title }}</a>
     </p>
 
     <h1 class="p-name" itemprop="headline">{{ page.title }}</h1>
@@ -19,7 +19,6 @@ layout: default
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
       {%- if page.category %}<span class="sep" aria-hidden="true">/</span><span>{{ page.category }}</span>{% endif -%}
       {%- if page.venue %}<span class="sep" aria-hidden="true">/</span><span class="status">{{ page.venue }}</span>{% endif -%}
-      {%- if page.slides %}<span class="sep" aria-hidden="true">/</span><a href="{{ page.slides | relative_url }}">slides</a>{% endif -%}
     </p>
   </header>
 

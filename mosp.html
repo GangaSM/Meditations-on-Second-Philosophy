@@ -1,26 +1,24 @@
 ---
 layout: default
-nav_id: mosp
-body_class: flush-nav
+title: mosp
 permalink: /mosp/
-title: Meditations on Second Philosophy
-description: mosp page
+body_class: flush-nav
 ---
+{%- comment -%} The words are in _data/mosp.yml; the articles are the files in _posts/. {%- endcomment -%}
+{%- assign mosp = site.data.mosp %}
 
 <header class="mosp-panel">
   <div class="wrap wrap--wider">
-    <img class="mosp-panel__mark" src="{{ '/assets/images/mosp-mark.png' | relative_url }}" alt="Meditations on Second Philosophy" width="1200" height="335">
-    <h1>{{ site.mosp.title }}</h1>
-    <p>{{ site.mosp.blurb }}</p>
+    <img class="mosp-panel__mark" src="{{ '/assets/images/mosp-mark.png' | relative_url }}" alt="{{ mosp.title }}" width="1200" height="335">
+    <h1>{{ mosp.title }}</h1>
+    <p>{{ mosp.blurb }}</p>
   </div>
 </header>
 
 <div class="wrap wrap--wider">
-  {%- if site.mosp.summary %}
   <div class="mosp-summary">
-    {{ site.mosp.summary | markdownify }}
+    {{ mosp.summary | markdownify }}
   </div>
-  {%- endif %}
 
   <ul class="post-list">
     {%- for post in site.posts %}
@@ -34,8 +32,6 @@ description: mosp page
         {%- endif %}
       </a>
     </li>
-    {%- else %}
-    <li><p class="post-list__empty">Nothing published yet.</p></li>
     {%- endfor %}
   </ul>
 </div>

@@ -1,0 +1,34 @@
+# Everything on the about page (/). The name and the line under it are the
+# site-wide `author` and `tagline` in _config.yml.
+
+portrait: /assets/images/portrait.jpg   # square crop, 1000px
+
+bio: >-
+  I work in the Tew Group at the University of Oxford, where I hold an
+  Industrial Doctoral Landscape Award to research digital quantum simulation in
+  collaboration with IBM Quantum.
+
+# `address` is what is shown, written with [at] to put off scrapers;
+# `mailto` is the real address the link opens.
+contact:
+  - label: research
+    address: ganga.manchanda[at]chem.ox.ac.uk
+    mailto: ganga.manchanda@chem.ox.ac.uk
+  - label: personal
+    address: ganga[at]manchanda.co.uk
+    mailto: ganga@manchanda.co.uk
+
+# The row of links at the foot of the page. Add or reorder freely.
+links:
+  - title: cv
+    url: /assets/CV.pdf
+  - title: tew group
+    url: https://davidtew.uk/people/current_members/ganga_singh_manchanda/
+  - title: linkedin
+    url: https://www.linkedin.com/in/gangamanchanda/
+  - title: github
+    url: https://github.com/GangaSM
+  - title: orcid
+    url: https://orcid.org/0009-0009-8891-4766
+  - title: arxiv
+    url: https://arxiv.org/a/manchanda_g_1

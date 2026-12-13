@@ -1,0 +1,131 @@
+# Everything on the research page (/research/), in the order it appears.
+#
+# Publications take: title, authors, where (one or more references, each with
+# optional `url`), and an optional year.
+#
+# Every other list uses the same fields, all optional except `title`:
+#   date    shown in the left-hand column
+#   title   the bold line
+#   status  a bracketed italic word after the title, e.g. declined
+#   place   the grey line under it
+#   kind    a bracketed italic word after the place, e.g. poster
+#   notes   further lines; Markdown, so [text](url) makes a link
+#   url     turns the title into a link
+#   prior   true sets the entry apart below a rule, in smaller type
+
+intro: >-
+  My research explores the theoretical foundations, limitations, and
+  extensions of modern methods of digital quantum simulation. Prior to this,
+  I was interested in aspects of quantum gravity.
+
+me: G. S. Manchanda   # set in bold wherever it appears in an author list
+
+# Small links beside the Publications heading.
+profiles:
+  - title: orcid
+    url: https://orcid.org/0009-0009-8891-4766
+  - title: arxiv
+    url: https://arxiv.org/a/manchanda_g_1
+
+publications:
+  - title: Multireference quantum computation
+    authors: G. S. Manchanda, L. W. Anderson, and D. P. Tew
+    where:
+      - text: In preparation
+
+  - title: Certification failure in variational-principle observables
+    authors: G. S. Manchanda
+    where:
+      - text: "arXiv:2610.03989 [quant-ph]"
+        url: https://arxiv.org/abs/2610.03989
+    year: 2026
+
+  - title: A note on complete gauge-fixing and the constraint algebra
+    authors: G. S. Manchanda
+    where:
+      - text: "arXiv:2604.16990 [gr-qc]"
+        url: https://arxiv.org/abs/2604.16990
+    year: 2026
+
+  - title: Quantum wormholes at spatial infinity
+    authors: J. Magueijo and G. S. Manchanda
+    where:
+      - text: "*Physics Letters B* **864**, 139434"
+        url: https://doi.org/10.1016/j.physletb.2025.139434
+      - text: "arXiv:2501.08272"
+        url: https://arxiv.org/abs/2501.08272
+    year: 2025
+
+positions:
+  - date: Apr 2026 — present
+    title: Doctoral Researcher
+    place: Physical and Theoretical Chemistry Laboratory, University of Oxford
+
+  - date: Apr 2026 — present
+    title: Doctoral Researcher
+    place: IBM Quantum, IBM Research
+
+  - date: Oct 2024 — Mar 2025
+    title: Graduate Researcher
+    place: Abdus Salam Centre for Theoretical Physics, Imperial College London
+
+  - date: Jul 2019 — Aug 2019
+    title: Student Researcher
+    place: Department of Mathematics, University of Birmingham
+
+teaching:
+  - date: Oct 2026 — present
+    title: Departmental Tutor
+    place: Department of Chemistry, University of Oxford
+    notes:
+      - >-
+        Operators and Commutators; Group Theory; Stationary State Perturbation
+        Theory and Time-Dependent Quantum Mechanics; Electronic Structure
+        Theory; Quantum Mechanics (master's).
+
+talks:
+  - date: Jan 2027
+    title: Multireference quantum computation
+    place: Royal Society of Chemistry Theoretical Chemistry Group Meeting
+    kind: poster
+
+  - date: May 2026
+    title: "The Physic(al) Process: a tale of trial and error in a quantum world"
+    place: Sikhs in Academia Conference
+    kind: outreach talk
+
+education:
+  - date: Apr 2026 — present
+    title: DPhil, Quantum Algorithms
+    place: University of Oxford, in collaboration with IBM Quantum
+    notes:
+      - Supervised by Prof. David P. Tew and Dr Lewis W. Anderson.
+
+  - date: Oct 2023 — Oct 2024
+    title: MSc DIC, Quantum Fields and Fundamental Forces
+    place: Imperial College London · Distinction
+    notes:
+      - "Thesis: [Canonical Quantisation of Gravitational Systems](/assets/theses/msc-canonical-quantisation-of-gravitational-systems.pdf)"
+      - Supervised by Prof. João Magueijo.
+
+  - date: Oct 2020 — Jun 2023
+    title: BSc ARCS, Physics with Theoretical Physics
+    place: Imperial College London · First Class Honours
+    notes:
+      - "Thesis: [Distances in Discrete Space-time](/assets/theses/bsc-distances-in-discrete-spacetime.pdf)"
+      - Supervised by Dr Tim S. Evans.
+
+  - date: Sep 2013 — Jul 2020
+    title: Nishkam High School Birmingham
+    place: Top Student at GCSE and A-Level
+    notes:
+      - Mathematics, Further Mathematics, Physics, Chemistry, Economics (AS), EPQ.
+    prior: true
+
+awards:
+  - title: Industrial Doctoral Landscape Award
+    place: Engineering and Physical Sciences Research Council and IBM Research
+
+  - title: National Quantum Scholarship
+    status: declined
+    place: Centre for Quantum Technologies, Singapore

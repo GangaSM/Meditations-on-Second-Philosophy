@@ -1,193 +1,69 @@
 ---
 layout: default
-nav_id: research
+title: research
 permalink: /research/
-title: Research
-description: research page
 ---
+{%- comment -%} The words are all in _data/research.yml; this file is only the page's shape. {%- endcomment -%}
+{%- assign research = site.data.research -%}
+{%- assign me_bold = '<span class="self">' | append: research.me | append: '</span>' %}
 
 <div class="wrap wrap--wider">
 
   <div class="page-lede">
-    <p>
-      My research explores the theoretical foundations, limitations, and
-      extensions of modern methods of digital quantum simulation. Prior to this,
-      I was interested in aspects of quantum gravity.
-    </p>
+    <p>{{ research.intro }}</p>
   </div>
 
   <section class="section">
     <div class="section__head">
       <h2>Publications</h2>
       <p class="section__links">
-        <a href="https://orcid.org/0009-0009-8891-4766">orcid</a>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="https://arxiv.org/a/manchanda_g_1">arxiv</a>
+        {%- for link in research.profiles -%}
+          {%- unless forloop.first %} <span class="sep" aria-hidden="true">&middot;</span> {% endunless -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
       </p>
     </div>
-    {%- comment -%}
-      Every paper has the same three lines: title, authors, reference. The
-      title is never a link; the reference is, once there is somewhere to go.
-    {%- endcomment %}
     <ol class="pub-list">
+      {%- for pub in research.publications %}
       <li>
-        <h3 class="pub__title">Multireference quantum computation</h3>
-        <p class="pub__authors"><span class="self">G. S. Manchanda</span>, L. W. Anderson, and D. P. Tew</p>
-        <p class="pub__ref">In preparation</p>
+        <h3 class="pub__title">{{ pub.title }}</h3>
+        <p class="pub__authors">{{ pub.authors | replace: research.me, me_bold }}</p>
+        <p class="pub__ref">
+          {%- for ref in pub.where -%}
+            {%- assign text = ref.text | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+            {%- unless forloop.first %} &middot; {% endunless -%}
+            {%- if ref.url %}<a href="{{ ref.url }}">{{ text }}</a>{% else %}{{ text }}{% endif -%}
+          {%- endfor -%}
+          {%- if pub.year %} ({{ pub.year }}){% endif -%}
+        </p>
       </li>
-      <li>
-        <h3 class="pub__title">Certification failure in variational-principle observables</h3>
-        <p class="pub__authors"><span class="self">G. S. Manchanda</span></p>
-        <p class="pub__ref"><a href="https://arxiv.org/abs/2610.03989">arXiv:2610.03989 [quant-ph]</a> (2026)</p>
-      </li>
-      <li>
-        <h3 class="pub__title">A note on complete gauge-fixing and the constraint algebra</h3>
-        <p class="pub__authors"><span class="self">G. S. Manchanda</span></p>
-        <p class="pub__ref"><a href="https://arxiv.org/abs/2604.16990">arXiv:2604.16990 [gr-qc]</a> (2026)</p>
-      </li>
-      <li>
-        <h3 class="pub__title">Quantum wormholes at spatial infinity</h3>
-        <p class="pub__authors">J. Magueijo and <span class="self">G. S. Manchanda</span></p>
-        <p class="pub__ref"><a href="https://doi.org/10.1016/j.physletb.2025.139434"><em>Physics Letters B</em> <strong>864</strong>, 139434</a> (2025) &middot; <a href="https://arxiv.org/abs/2501.08272">arXiv:2501.08272</a></p>
-      </li>
+      {%- endfor %}
     </ol>
   </section>
 
   <section class="section">
     <h2>Positions</h2>
-    <ul class="records">
-      <li>
-        <p class="records__when">Apr 2026 &mdash; present</p>
-        <div>
-          <p class="records__what">Doctoral Researcher</p>
-          <p class="records__where">Physical and Theoretical Chemistry Laboratory, University of Oxford</p>
-        </div>
-      </li>
-      <li>
-        <p class="records__when">Apr 2026 &mdash; present</p>
-        <div>
-          <p class="records__what">Doctoral Researcher</p>
-          <p class="records__where">IBM Quantum, IBM Research</p>
-        </div>
-      </li>
-      <li>
-        <p class="records__when">Oct 2024 &mdash; Mar 2025</p>
-        <div>
-          <p class="records__what">Graduate Researcher</p>
-          <p class="records__where">Abdus Salam Centre for Theoretical Physics, Imperial College London</p>
-        </div>
-      </li>
-      <li>
-        <p class="records__when">Jul 2019 &mdash; Aug 2019</p>
-        <div>
-          <p class="records__what">Student Researcher</p>
-          <p class="records__where">Department of Mathematics, University of Birmingham</p>
-        </div>
-      </li>
-    </ul>
+    {% include records.html items=research.positions %}
   </section>
 
   <section class="section">
     <h2>Teaching</h2>
-    <ul class="records">
-      {%- for t in site.data.teaching %}
-      <li>
-        <p class="records__when">{{ t.date }}</p>
-        <div>
-          <p class="records__what">{{ t.role }}{% if t.course %} &mdash; {{ t.course }}{% endif %}</p>
-          {%- if t.where %}<p class="records__where">{{ t.where }}</p>{% endif %}
-          {%- if t.modules %}<p class="records__note">{{ t.modules | join: "; " }}.</p>{% endif %}
-        </div>
-      </li>
-      {%- else %}
-      <li><p class="records__empty">Add teaching to <code>_data/teaching.yml</code>.</p></li>
-      {%- endfor %}
-    </ul>
+    {% include records.html items=research.teaching %}
   </section>
 
   <section class="section">
     <h2>Talks and Posters</h2>
-    <ul class="records">
-      {%- for talk in site.data.presentations %}
-      {%- assign heading = talk.title | default: talk.event %}
-      <li>
-        <p class="records__when">{{ talk.date }}</p>
-        <div>
-          <p class="records__what">
-            {%- if talk.url %}<a href="{% if talk.url contains '://' %}{{ talk.url }}{% else %}{{ talk.url | relative_url }}{% endif %}">{{ heading }}</a>{% else %}{{ heading }}{% endif -%}
-          </p>
-          <p class="records__where">
-            {%- if talk.title %}{{ talk.event }}{% if talk.where %} &middot; {% endif %}{% endif -%}
-            {{ talk.where }}{% if talk.kind %} <span class="status">({{ talk.kind }})</span>{% endif %}
-          </p>
-        </div>
-      </li>
-      {%- else %}
-      <li><p class="records__empty">Add talks and posters to <code>_data/presentations.yml</code>.</p></li>
-      {%- endfor %}
-    </ul>
+    {% include records.html items=research.talks %}
   </section>
 
   <section class="section">
     <h2>Education</h2>
-    <ul class="records">
-      <li>
-        <p class="records__when">Apr 2026 &mdash; present</p>
-        <div>
-          <p class="records__what">DPhil, Quantum Algorithms</p>
-          <p class="records__where">University of Oxford, in collaboration with IBM Quantum</p>
-          <p class="records__note">Supervised by Prof. David P. Tew and Dr Lewis W. Anderson.</p>
-        </div>
-      </li>
-      <li>
-        <p class="records__when">Oct 2023 &mdash; Oct 2024</p>
-        <div>
-          <p class="records__what">MSc DIC, Quantum Fields and Fundamental Forces</p>
-          <p class="records__where">Imperial College London &middot; Distinction</p>
-          <p class="records__note">
-            Thesis:
-            <a href="{{ '/assets/theses/msc-canonical-quantisation-of-gravitational-systems.pdf' | relative_url }}">Canonical Quantisation of Gravitational Systems</a>
-          </p>
-          <p class="records__note">Supervised by Prof. João Magueijo.</p>
-        </div>
-      </li>
-      <li>
-        <p class="records__when">Oct 2020 &mdash; Jun 2023</p>
-        <div>
-          <p class="records__what">BSc ARCS, Physics with Theoretical Physics</p>
-          <p class="records__where">Imperial College London &middot; First Class Honours</p>
-          <p class="records__note">
-            Thesis:
-            <a href="{{ '/assets/theses/bsc-distances-in-discrete-spacetime.pdf' | relative_url }}">Distances in Discrete Space-time</a>
-          </p>
-          <p class="records__note">Supervised by Dr Tim S. Evans.</p>
-        </div>
-      </li>
-      <li class="is-prior">
-        <p class="records__when">Sep 2013 &mdash; Jul 2020</p>
-        <div>
-          <p class="records__what">Nishkam High School Birmingham</p>
-          <p class="records__where">Top Student at GCSE and A-Level</p>
-          <p class="records__note">
-            Mathematics, Further Mathematics, Physics, Chemistry, Economics (AS), EPQ.
-          </p>
-        </div>
-      </li>
-    </ul>
+    {% include records.html items=research.education %}
   </section>
 
   <section class="section">
     <h2>Awards</h2>
-    <ul class="award-list">
-      <li>
-        <p class="records__what">Industrial Doctoral Landscape Award</p>
-        <p class="records__where">Engineering and Physical Sciences Research Council and IBM Research</p>
-      </li>
-      <li>
-        <p class="records__what">National Quantum Scholarship <span class="status">(declined)</span></p>
-        <p class="records__where">Centre for Quantum Technologies, Singapore</p>
-      </li>
-    </ul>
+    {% include records.html items=research.awards %}
   </section>
 
 </div>

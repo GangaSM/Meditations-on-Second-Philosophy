@@ -4,22 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {%- comment -%} A top-level page takes its tab title from its nav label, e.g. "research". {%- endcomment -%}
-    {%- assign nav_item = site.data.nav | where: "url", page.url | first -%}
-    {%- capture page_title -%}
-      {%- if nav_item -%}{{ nav_item.title }} &middot; {{ site.title }}
-      {%- elsif page.title -%}{{ page.title }} &middot; {{ site.title }}
-      {%- else -%}{{ site.title }} &middot; {{ site.tagline }}
-      {%- endif -%}
-    {%- endcapture -%}
-    <title>{{ page_title | strip }}</title>
+    {%- comment -%} The tab reads "research · Ganga Singh Manchanda": the page's own title, then the site's. {%- endcomment -%}
+    <title>{{ page.title }} &middot; {{ site.title }}</title>
 
     {%- assign page_desc = page.description | default: site.description -%}
     <meta name="description" content="{{ page_desc | strip_html | normalize_whitespace | truncate: 200 }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
 
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
+    <meta property="og:title" content="{% if page.layout == 'post' %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
     <meta property="og:description" content="{{ page_desc | strip_html | normalize_whitespace | truncate: 200 }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">

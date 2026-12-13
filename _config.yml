@@ -1,4 +1,5 @@
-# ---------------------------------------------------------------- identity --
+# Site-wide settings. What each page says lives in _data/, one file per page;
+# see the README for the map.
 
 title:    Ganga Singh Manchanda
 tagline:  doctoral researcher in quantum algorithms
@@ -9,52 +10,16 @@ description: >-
   University of Oxford and IBM Quantum, and the author of Meditations on Second
   Philosophy.
 
-# Served from GitHub Pages at the www subdomain. The bare domain stays on
+# Served by GitHub Pages at the www subdomain. The bare domain stays on
 # Hosting UK (where mail is delivered) and redirects here.
 url:     "https://www.manchanda.co.uk"
 baseurl: ""
 
-# Shown as plain text on the about page, obfuscated against scrapers.
-contact:
-  - label: research
-    address: ganga.manchanda[at]chem.ox.ac.uk
-    mailto: ganga.manchanda@chem.ox.ac.uk
-  - label: personal
-    address: ganga[at]manchanda.co.uk
-    mailto: ganga@manchanda.co.uk
-
-# The one line of links on the about page. Add or reorder freely.
-links:
-  - title: cv
-    url: /assets/CV.pdf
-  - title: tew group
-    url: https://davidtew.uk/people/current_members/ganga_singh_manchanda/
-  - title: linkedin
-    url: https://www.linkedin.com/in/gangamanchanda/
-  - title: github
-    url: https://github.com/GangaSM
-  - title: orcid
-    url: https://orcid.org/0009-0009-8891-4766
-  - title: arxiv
-    url: https://arxiv.org/a/manchanda_g_1
-
-# Square crop, 1000px.
-portrait: /assets/images/portrait.jpg
-
-# The blog keeps its own identity inside the site.
-mosp:
-  title: Meditations on Second Philosophy
-  # One line, sits in the plum panel under the wordmark.
-  blurb: Sharing ideas in physics, philosophy, and theology
-  # A longer introduction, sits above the list of articles.
-  summary: >-
-    This blog is an exploratory exercise, though in practice mostly an archive,
-    of interesting thoughts and ideas. By training, I am a theoretical physicist,
-    and that style of thinking is carried into philosophical inquiry. The
-    name is inspired by Descartes’ *Meditations on First Philosophy*, and the colour
-    scheme by *Destiny's* Leviathan raid.
-
-# ------------------------------------------------------------------ build --
+# Articles live at /mosp/<title>/ and count as part of the mosp page in the menu.
+permalink: /mosp/:title/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, section: /mosp/ }
 
 markdown: kramdown
 kramdown:
@@ -62,16 +27,6 @@ kramdown:
   auto_ids: true
   footnote_backlink: "&#8617;&#xfe0e;"
   syntax_highlighter: rouge
-
-permalink: /mosp/:title/
-
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: post
-      nav_id: mosp
 
 plugins:
   - jekyll-sitemap

@@ -1,32 +1,24 @@
 ---
 layout: default
-nav_id: about
-title: About me
-description: about me page
+title: about me
 ---
+{%- comment -%} The words are all in _data/about.yml; this file is only the page's shape. {%- endcomment -%}
+{%- assign about = site.data.about %}
 
 <div class="wrap">
   <section class="about">
 
     <figure class="about__portrait">
-      {%- if site.portrait %}
-      <img src="{{ site.portrait | relative_url }}" alt="{{ site.author }}" width="1000" height="1000">
-      {%- else %}
-      <div class="portrait-fallback">Portrait goes here</div>
-      {%- endif %}
+      <img src="{{ about.portrait | relative_url }}" alt="{{ site.author }}" width="1000" height="1000">
     </figure>
 
     <h1 class="about__name">{{ site.author }}</h1>
     <p class="about__role">{{ site.tagline }}</p>
 
-    <p class="about__bio">
-      I work in the Tew Group at the University of Oxford, where I hold an
-      Industrial Doctoral Landscape Award to research digital quantum simulation in
-      collaboration with IBM Quantum.
-    </p>
+    <p class="about__bio">{{ about.bio }}</p>
 
     <dl class="about__contact">
-      {%- for c in site.contact %}
+      {%- for c in about.contact %}
       <div>
         <dt>{{ c.label }}</dt>
         <dd><a href="mailto:{{ c.mailto }}">{{ c.address }}</a></dd>
@@ -35,9 +27,9 @@ description: about me page
     </dl>
 
     <ul class="about__links">
-      {%- for link in site.links -%}
-      {%- if forloop.index > 1 %}<li class="sep" aria-hidden="true">&middot;</li>{% endif %}
-      <li><a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.title }}</a></li>
+      {%- for link in about.links -%}
+      {%- unless forloop.first %}<li class="sep" aria-hidden="true">&middot;</li>{% endunless %}
+      <li><a href="{{ link.url }}">{{ link.title }}</a></li>
       {%- endfor -%}
     </ul>
 

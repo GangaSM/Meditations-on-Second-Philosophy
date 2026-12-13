@@ -5,8 +5,9 @@
    on every page and of the whole MoSP panel, with gold as the only thing
    allowed to sit on it. The reading column stays a quiet neutral, biased
    very slightly toward the plum so it reads as chosen rather than inherited.
-   Publications are set as a bibliography with hanging indents, the way they
-   are set in the CV.
+
+   Sections follow the pages: tokens and base first, then the masthead and
+   footer every page shares, then about, research, mosp and articles.
    ========================================================================== */
 
 /* ---------------------------------------------------------------- fonts -- */
@@ -73,7 +74,6 @@
   --sans: "Familjen Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --wrap:       38rem;
-  --wrap-wide:  44rem;
   --wrap-wider: 60rem;
   --wrap-article: 52rem;
   --gutter:    1.5rem;
@@ -179,7 +179,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.wrap--wide  { max-width: var(--wrap-wide); }
 .wrap--wider { max-width: var(--wrap-wider); }
 .wrap--article { max-width: var(--wrap-article); }
 
@@ -247,24 +246,13 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 .about__portrait { margin: 0 0 1.75rem; }
 
-.about__portrait img,
-.about__portrait .portrait-fallback {
+.about__portrait img {
   display: block;
   width: min(13.5rem, 62%);
   margin-inline: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid var(--gold);
-}
-
-.about__portrait .portrait-fallback {
-  background: var(--paper-sunk);
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-size: .8125rem;
-  font-style: italic;
-  padding: 1rem;
 }
 
 .about__name {
@@ -395,6 +383,8 @@ pre code { background: none; padding: 0; font-size: inherit; }
   margin-bottom: 1.5rem;
 }
 .records > li:last-child { margin-bottom: 0; }
+/* An entry with no date (the awards) takes the full width. */
+.records > li > div:only-child { grid-column: 1 / -1; }
 
 @media (min-width: 38rem) {
   .records > li { grid-template-columns: 10.5rem minmax(0, 1fr); }
@@ -418,8 +408,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
   line-height: 1.6;
 }
 
-.records__empty { color: var(--muted); font-style: italic; margin: 0; }
-
 /* Schooling predates the degrees and doesn't share their shape (no award, no
    supervisor), so it sits below a rule as a closing note rather than a peer. */
 .records > li.is-prior {
@@ -431,10 +419,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .records > li.is-prior .records__what { color: var(--ink-soft); }
 .records > li.is-prior .records__where,
 .records > li.is-prior .records__note { font-size: .875rem; }
-
-.award-list { list-style: none; margin: 0; padding: 0; }
-.award-list > li { margin-bottom: 1.1rem; }
-.award-list > li:last-child { margin-bottom: 0; }
 
 /* ----------------------------------------------------------- MoSP panel -- */
 
@@ -520,7 +504,6 @@ pre code { background: none; padding: 0; font-size: inherit; }
 }
 
 .post-list__sub { display: block; margin-top: .25rem; color: var(--muted); font-size: .9375rem; }
-.post-list__empty { color: var(--muted); font-style: italic; }
 
 /* -------------------------------------------------------------- article -- */
 
