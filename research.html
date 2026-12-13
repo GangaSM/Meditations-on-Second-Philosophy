@@ -84,7 +84,7 @@ description: research page
         <p class="records__when">Apr 2026 &mdash; present</p>
         <div>
           <p class="records__what">Doctoral Researcher</p>
-          <p class="records__where">IBM Quantum, IBM Research Europe</p>
+          <p class="records__where">IBM Quantum, IBM Research</p>
         </div>
       </li>
       <li>
@@ -113,7 +113,7 @@ description: research page
         <div>
           <p class="records__what">{{ t.role }}{% if t.course %} &mdash; {{ t.course }}{% endif %}</p>
           {%- if t.where %}<p class="records__where">{{ t.where }}</p>{% endif %}
-          {%- if t.modules %}<p class="records__note">{{ t.modules | join: ", " }}.</p>{% endif %}
+          {%- if t.modules %}<p class="records__note">{{ t.modules | join: "; " }}.</p>{% endif %}
         </div>
       </li>
       {%- else %}
