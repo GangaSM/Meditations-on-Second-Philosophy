@@ -22,8 +22,8 @@ me: G. S. Manchanda   # set in bold wherever it appears in an author list
 
 # Small links beside the Publications heading.
 profiles:
-  - title: orcid
-    url: https://orcid.org/0009-0009-8891-4766
+  - title: google scholar
+    url: https://scholar.google.com/citations?hl=en&user=t00rukcAAAAJ
   - title: arxiv
     url: https://arxiv.org/a/manchanda_g_1
 
